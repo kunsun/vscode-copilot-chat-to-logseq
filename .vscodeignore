@@ -1,0 +1,12 @@
+.vscode
+out
+node_modules
+*.vsix
+.git
+.gitignore
+pnpm-lock.yaml
+src/
+tsconfig.json
+**/*.map
+**/*.ts
+!**/*.d.ts

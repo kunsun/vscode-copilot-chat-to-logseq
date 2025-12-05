@@ -1,0 +1,38 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "pnpm: compile",
+			"command": "pnpm",
+			"args": [
+				"run",
+				"compile"
+			],
+			"problemMatcher": "$tsc",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			}
+		},
+		{
+			"type": "shell",
+			"label": "pnpm: watch",
+			"command": "pnpm",
+			"args": [
+				"run",
+				"watch"
+			],
+			"problemMatcher": "$tsc-watch",
+			"isBackground": true,
+			"group": "build"
+		},
+		{
+			"label": "Install Vite Dependencies",
+			"type": "shell",
+			"command": "pnpm install",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

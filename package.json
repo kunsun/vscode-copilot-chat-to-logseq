@@ -1,0 +1,96 @@
+{
+  "name": "logseq-chat-sync",
+  "displayName": "Logseq Chat Sync",
+  "version": "0.1.0",
+  "description": "Sync Copilot Chat conversations to Logseq pages",
+  "publisher": "your-publisher-name",
+  "main": "./out/extension.js",
+  "packageManager": "pnpm@9.0.0",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "scripts": {
+    "compile": "vite build",
+    "watch": "vite build --watch",
+    "package": "pnpm run compile && vsce package --no-dependencies",
+    "prepublish": "pnpm run compile",
+    "dev": "vite build --watch"
+  },
+  "categories": [
+    "Other",
+    "Chat"
+  ],
+  "keywords": [
+    "vscode",
+    "extension",
+    "copilot",
+    "chat",
+    "logseq",
+    "sync",
+    "notes"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/vscode": "^1.93.0",
+    "@types/node": "^20.0.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0"
+  },
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "activationEvents": [],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "logseq-chat.logseq",
+        "fullName": "Logseq Sync",
+        "name": "logseq",
+        "description": "Send chat conversations to Logseq",
+        "isSticky": false,
+        "commands": [
+          {
+            "name": "save",
+            "description": "Save the current chat conversation to a new Logseq page"
+          },
+          {
+            "name": "saveclip",
+            "description": "Save clipboard content (for Agent mode conversations)"
+          },
+          {
+            "name": "preview",
+            "description": "Preview conversation before saving"
+          },
+          {
+            "name": "config",
+            "description": "Configure Logseq graph path"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "logseq-chat.sendToLogseq",
+        "title": "Send Chat to Logseq"
+      },
+      {
+        "command": "logseq-chat.configureLogseq",
+        "title": "Configure Logseq Graph Path"
+      }
+    ],
+    "configuration": {
+      "title": "Logseq Chat Sync",
+      "properties": {
+        "logseqChat.graphPath": {
+          "type": "string",
+          "default": "",
+          "description": "Logseq 图谱的本地文件夹路径"
+        }
+      }
+    }
+  }
+}
